@@ -4,3 +4,4 @@ __pycache__/
 samples/*.txt
 samples/*.enc
 samples/*.pem
+samples/stego_photo.jpg
