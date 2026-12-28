@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
+samples/*.txt
+samples/*.enc
+samples/*.pem
