@@ -33,7 +33,7 @@ Demonstrates encrypting an IOC alert with AES-256-GCM, embedding it inside a JPE
 
 ---
 
-## How to Run Locally (Ubuntu / Linux / macOS)
+## How to Run Locally (Linux / macOS)
 
 ```bash
 # 1. Install Steghide (Ubuntu/Debian)
