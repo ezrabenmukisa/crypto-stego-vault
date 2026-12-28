@@ -1,6 +1,6 @@
 # Cryptography - Hashing, Encryption & Steganography
 
-In this project, I implemented cryptographic and data protection concepts from **Cisco Network Defense** and **Cisco Cyber Threat Management**, demonstrating *why* older security practices fail against real attacks and how modern defenses—**SHA-256/512**, **PBKDF2**, **HMAC**, **AES-256-GCM**, **Elliptic Curve Cryptography**, and **JPEG Steganography**—protect data from end to end.
+In this project, I implemented cryptographic and data protection concepts from **Cisco Network Defense** and **Cisco Cyber Threat Management**, demonstrating *why* older security practices fail against real attacks and how modern defenses-**SHA-256/512**, **PBKDF2**, **HMAC**, **AES-256-GCM**, **Elliptic Curve Cryptography**, and **JPEG Steganography**-protect data from end to end.
 
 > **Governance Document:** Read the full [Cryptographic Controls & Data Protection Policy](docs/cryptography_and_data_protection_policy.md) enforced across this repository.
 
@@ -9,7 +9,7 @@ In this project, I implemented cryptographic and data protection concepts from *
 ## Concepts:
 
 ### 1. Hashing & Password Security (Integrity)
-Hashing passes data through a one-way mathematical function to produce a fixed-length digital fingerprint (a **hash**). If even a single character changes, the entire hash changes—proving whether data has been corrupted or tampered with (**Integrity**).
+Hashing passes data through a one-way mathematical function to produce a fixed-length digital fingerprint (a **hash**). If even a single character changes, the entire hash changes-proving whether data has been corrupted or tampered with (**Integrity**).
 
 * **Where legacy hashing fails:** Older algorithms like **MD5** and **SHA-1** are mathematically broken and vulnerable to collisions. Worse, when systems store user passwords as plain, unsalted hashes, attackers don't need to reverse the math. Because common passwords always produce the exact same hash, an attacker can crack stolen password databases in fractions of a millisecond using precomputed **lookup/rainbow tables**.
 * **How I fixed it (`vault/auth_store.py` & `demos/hash_crack_lab.py`):** First, I upgraded to the **SHA-2** family. Second, before hashing any password, I generate a unique 128-bit random string (**salt**) using Python's cryptographically secure `secrets` module (CSPRNG), ensuring two users with the exact same password end up with completely different hashes. Finally, I run **PBKDF2-HMAC-SHA256** for **600,000 iterations** (key stretching), turning an instant microsecond lookup into a slow, computationally painful brute-force problem.
