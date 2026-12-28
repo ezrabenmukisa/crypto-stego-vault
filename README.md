@@ -2,7 +2,7 @@
 
 A cybersecurity project combining concepts from **Cisco Network Defense** and **Cisco Cyber Threat Management**—covering password hashing, CSPRNG salting, lookup/rainbow-table attack simulations, SHA-256/512 file integrity, HMAC, AES-256-GCM encryption, Elliptic Curve Cryptography (ECDH/ECDSA), and JPEG steganography (`Steghide`).
 
-> **Governance Document:** Read the full [Cryptographic Controls & Data Protection Policy](docs/Cryptography_and_Data_Protection_Policy.md) enforced across this repository.
+> **Governance Document:** Read the full [Cryptographic Controls & Data Protection Policy](docs/cryptography_and_data_protection_policy.md) enforced across this repository.
 
 ---
 
