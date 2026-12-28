@@ -20,7 +20,7 @@ A plain SHA-256 hash proves a file wasn't accidentally corrupted, but because an
 * **Proving origin with HMAC:** To guarantee both **Integrity** and **Authenticity**, I implemented **HMAC-SHA256**, which mixes a shared secret key into the hashing process. Without that secret key, an attacker cannot forge a valid tag after tampering with a message.
 * **Symmetric vs. Asymmetric Encryption (`vault/crypto_engine.py` & `demos/file_crypto_lab.py`):** To protect **Confidentiality**, I combined two forms of encryption:
   * **Asymmetric Encryption (ECDH & ECDSA):** Uses a public/private key pair so two parties can safely agree on a shared secret over an untrusted network (Elliptic Curve Diffie-Hellman) and sign data to prove authenticity (Elliptic Curve Digital Signature Algorithm).
-  * **Symmetric Encryption (AES-256-GCM):** Uses that shared secret key to encrypt bulk data at high speed. Unlike older cipher modes, **GCM (Galois/Counter Mode)** provides *authenticated encryption*—automatically detecting and rejecting any ciphertext that has been altered in transit.
+  * **Symmetric Encryption (AES-256-GCM):** Uses that shared secret key to encrypt bulk data at high speed. Unlike older cipher modes, **GCM (Galois/Counter Mode)** provides *authenticated encryption*-automatically detecting and rejecting any ciphertext that has been altered in transit.
 
 ### 3. Stealth Delivery with Steganography
 Encryption makes a secret unreadable, but sending an encrypted binary file (`payload.enc`) immediately tells an observer that you are hiding something. **Steganography** solves this by hiding the very *existence* of the secret inside an ordinary carrier file.
